@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Detection Platform</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🛡️</div>
+            <h1>Scam Detection Platform</h1>
+            <p class="tagline">AI-Powered Protection Against Scams & Fake News</p>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-page="home">🏠 Home</button>
+            <button class="nav-btn" data-page="ml">🤖 ML Detection</button>
+            <button class="nav-btn" data-page="advanced">🧠 Advanced Trap System</button>
+        </nav>
+
+        <main>
+            <!-- Home Page -->
+            <div id="home-page" class="page-content active">
+                <div class="hero-section">
+                    <h2>Welcome to Scam Detection Platform</h2>
+                    <p>Choose your detection mode:</p>
+                </div>
+
+                <div class="cards-container">
+                    <!-- ML Detection Card -->
+                    <div class="feature-card" onclick="switchPage('ml')">
+                        <div class="badge">⚡ Ultra Fast</div>
+                        <div class="card-icon">🤖</div>
+                        <h3>ML Detection</h3>
+                        <p class="card-description">Lightning-fast machine learning classification</p>
+                        
+                        <div class="features-list">
+                            <div class="feature-item">✓ ExtraTrees ML Model</div>
+                            <div class="feature-item">✓ Ultra-Fast (< 1 second)</div>
+                            <div class="feature-item">✓ High Accuracy</div>
+                            <div class="feature-item">✓ Feature Extraction</div>
+                            <div class="feature-item">✓ Spam Score (0-100%)</div>
+                            <div class="feature-item">✓ Batch Processing</div>
+                            <div class="feature-item">✓ No Ollama Required</div>
+                        </div>
+
+                        <button class="card-btn btn-ml">Launch ML Detection →</button>
+                    </div>
+
+                    <!-- Advanced System Card -->
+                    <div class="feature-card featured" onclick="switchPage('advanced')">
+                        <div class="badge">⭐ Advanced</div>
+                        <div class="card-icon">🧠</div>
+                        <h3>Advanced Trap System</h3>
+                        <p class="card-description">AI-powered reasoning with interactive scammer trap</p>
+                        
+                        <div class="features-list">
+                            <div class="feature-item">✓ AI Deep Reasoning</div>
+                            <div class="feature-item">✓ Forensic Analysis</div>
+                            <div class="feature-item">✓ Interactive Trap Questions</div>
+                            <div class="feature-item">✓ Live Chatbot (Human-like)</div>
+                            <div class="feature-item">✓ Information Extraction</div>
+                            <div class="feature-item">✓ Scammer Profiling</div>
+                            <div class="feature-item">✓ Evidence Collection</div>
+                        </div>
+
+                        <button class="card-btn btn-advanced">Launch Advanced System →</button>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>🎯 How It Works</h3>
+                    <div class="steps-grid">
+                        <div class="step-box">
+                            <div class="step-number">1</div>
+                            <h4>Choose Mode</h4>
+                            <p>Select ML for quick detection or Advanced for deep analysis</p>
+                        </div>
+                        <div class="step-box">
+                            <div class="step-number">2</div>
+                            <h4>Analyze Message</h4>
+                            <p>Paste suspicious message and let AI analyze it</p>
+                        </div>
+                        <div class="step-box">
+                            <div class="step-number">3</div>
+                            <h4>Get Results</h4>
+                            <p>Receive detailed analysis with safety recommendations</p>
+                        </div>
+                        <div class="step-box">
+                            <div class="step-number">4</div>
+                            <h4>Take Action</h4>
+                            <p>Follow advice, report scams, stay safe</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-section">
+                    <h3>🚀 Powered By</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <div class="tech-icon">🤖</div>
+                            <div class="tech-name">LLaMA 3.2:3B</div>
+                            <div class="tech-desc">Advanced AI Model</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🔒</div>
+                            <div class="tech-name">100% Offline</div>
+                            <div class="tech-desc">Complete Privacy</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">⚡</div>
+                            <div class="tech-name">Real-time</div>
+                            <div class="tech-desc">Instant Analysis</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🎯</div>
+                            <div class="tech-name">High Accuracy</div>
+                            <div class="tech-desc">AI-Powered Detection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ML Detection Page -->
+            <div id="ml-page" class="page-content">
+                <iframe src="ml.html" class="page-iframe"></iframe>
+            </div>
+
+            <!-- Advanced System Page -->
+            <div id="advanced-page" class="page-content">
+                <iframe src="advanced.html" class="page-iframe"></iframe>
+            </div>
+        </main>
+
+        <footer>
+            <p>🛡️ Scam Detection Platform | Powered by AI | 100% Offline & Private</p>
+            <p class="footer-note">⚠️ Always verify suspicious messages with official sources and report scams to authorities</p>
+        </footer>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

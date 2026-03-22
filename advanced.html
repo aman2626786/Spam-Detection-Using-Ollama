@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Scam Trap System</title>
+    <link rel="stylesheet" href="advanced.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Advanced Scam Trap System</h1>
+            <p class="subtitle">AI-Powered Reasoning & Interactive Scammer Detection</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Initial Analysis -->
+            <div id="step1" class="step-section active">
+                <div class="step-header">
+                    <span class="step-number">Step 1</span>
+                    <h2>Initial Deep Analysis</h2>
+                </div>
+                
+                <div class="input-section">
+                    <label for="messageInput">Paste suspicious message:</label>
+                    <textarea id="messageInput" placeholder="Enter the suspicious message here..."></textarea>
+                    <button id="analyzeBtn" class="btn-primary">🔍 Analyze with AI Reasoning</button>
+                </div>
+
+                <div id="analysisResults" class="results-card hidden">
+                    <h3>🎯 AI Analysis Results</h3>
+                    
+                    <div class="verdict-section">
+                        <div class="verdict-badge" id="verdictBadge"></div>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="label">Confidence:</span>
+                                <span id="confidence"></span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">Risk Level:</span>
+                                <span id="riskLevel"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section" id="scamTypeSection">
+                        <h4>🎭 Scam Type</h4>
+                        <p id="scamType"></p>
+                    </div>
+
+                    <div class="section">
+                        <h4>🧠 AI Reasoning Chain</h4>
+                        <ol id="reasoningChain" class="reasoning-list"></ol>
+                    </div>
+
+                    <div class="section">
+                        <h4>⚠️ Suspicious Indicators</h4>
+                        <ul id="suspiciousIndicators"></ul>
+                    </div>
+
+                    <div class="section" id="scammerGoalSection">
+                        <h4>🎯 Scammer's Goal</h4>
+                        <p id="scammerGoal"></p>
+                    </div>
+
+                    <div class="section" id="trapStrategySection">
+                        <h4>🪤 Trap Strategy</h4>
+                        <p id="trapStrategy"></p>
+                    </div>
+
+                    <button id="generateTrapBtn" class="btn-primary">➡️ Generate Trap Questions</button>
+                    <button id="startChatBtn" class="btn-chat">💬 Start Live Chat with Scammer</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Interactive Chat -->
+            <div id="stepChat" class="step-section hidden">
+                <div class="step-header">
+                    <span class="step-number">💬</span>
+                    <h2>Live Chat with Scammer</h2>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-info">
+                        <h4>🎭 AI Chatbot Active</h4>
+                        <p>The AI is pretending to be a potential victim to extract information from the scammer.</p>
+                        <div class="extracted-info-box">
+                            <h5>📊 Extracted Information:</h5>
+                            <ul id="extractedInfoList"></ul>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="system-message">
+                            🤖 AI Chatbot initialized. Enter scammer's messages below.
+                        </div>
+                    </div>
+
+                    <div class="chat-input-section">
+                        <textarea id="scammerInput" placeholder="Paste scammer's message here..."></textarea>
+                        <button id="sendChatBtn" class="btn-primary">Send to AI</button>
+                    </div>
+
+                    <div class="chat-actions">
+                        <button id="viewSummaryBtn" class="btn-secondary">📋 View Conversation Summary</button>
+                        <button id="endChatBtn" class="btn-secondary">🛑 End Chat & Analyze</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Trap Questions -->
+            <div id="step2" class="step-section hidden">
+                <div class="step-header">
+                    <span class="step-number">Step 2</span>
+                    <h2>Interactive Trap Questions</h2>
+                </div>
+
+                <div class="trap-section">
+                    <div class="context-input">
+                        <label for="userContext">Additional Context (optional):</label>
+                        <textarea id="userContext" placeholder="Add any additional information about the sender or situation..."></textarea>
+                    </div>
+
+                    <div id="trapQuestions" class="questions-container"></div>
+
+                    <div class="section">
+                        <h4>🚨 Red Flags to Watch</h4>
+                        <ul id="redFlags"></ul>
+                    </div>
+
+                    <div class="section">
+                        <h4>🛡️ Safe Engagement Tips</h4>
+                        <ul id="safeTips"></ul>
+                    </div>
+
+                    <div class="interaction-section">
+                        <h4>📝 Record Scammer Responses</h4>
+                        <div id="conversationInputs"></div>
+                        <button id="addResponseBtn" class="btn-secondary">+ Add Response</button>
+                    </div>
+
+                    <button id="deepAnalysisBtn" class="btn-primary">🔬 Perform Deep Analysis</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Deep Analysis -->
+            <div id="step3" class="step-section hidden">
+                <div class="step-header">
+                    <span class="step-number">Step 3</span>
+                    <h2>Deep Forensic Analysis</h2>
+                </div>
+
+                <div id="deepAnalysisResults" class="deep-analysis-card">
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <div class="spinner"></div>
+                        <p>AI is performing deep forensic analysis...</p>
+                    </div>
+                    <div id="deepAnalysisContent" class="hidden"></div>
+                </div>
+
+                <button id="newAnalysisBtn" class="btn-secondary">🔄 Start New Analysis</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>⚠️ This is an advanced investigation tool. Use responsibly and report scams to authorities.</p>
+        </footer>
+    </div>
+
+    <script src="advanced.js"></script>
+</body>
+</html>

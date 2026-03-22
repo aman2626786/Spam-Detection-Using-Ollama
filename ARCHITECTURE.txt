@@ -1,0 +1,270 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                   AI-POWERED SCAM DETECTION PLATFORM                         ║
+║                        Architecture Diagram                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              USER INTERFACE                                   │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │                         Web Browser                                     │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  index.html (Structure)                                           │  │  │
+│  │  │  • Input form for suspicious messages                            │  │  │
+│  │  │  • Results display sections                                      │  │  │
+│  │  │  • Follow-up questions area                                      │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  styles.css (Presentation)                                        │  │  │
+│  │  │  • Modern gradient design                                         │  │  │
+│  │  │  • Responsive layout                                              │  │  │
+│  │  │  • Smooth animations                                              │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  script.js (Behavior)                                             │  │  │
+│  │  │  • API communication                                              │  │  │
+│  │  │  • Result visualization                                           │  │  │
+│  │  │  • Error handling                                                 │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────┬─────────────────────────────────────────────┘
+                                 │
+                                 │ HTTP POST /analyze
+                                 │ { "text": "message" }
+                                 │
+                                 ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           FLASK API SERVER                                    │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  app.py (Main API)                                                     │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  Endpoints:                                                       │  │  │
+│  │  │  • GET  /         → API info                                     │  │  │
+│  │  │  • GET  /health   → System status                                │  │  │
+│  │  │  • POST /analyze  → Message analysis                             │  │  │
+│  │  │  • GET  /models   → Available models                             │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  Features:                                                        │  │  │
+│  │  │  • Request validation                                             │  │  │
+│  │  │  • CORS support                                                   │  │  │
+│  │  │  • Error handling                                                 │  │  │
+│  │  │  • Logging                                                        │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────┬─────────────────────────────────────────────┘
+                                 │
+                                 ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         PROCESSING LAYER                                      │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  utils.py (Utilities)                                                  │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  • preprocess_text()          → Clean and normalize              │  │  │
+│  │  │  • extract_suspicious_patterns() → Rule-based detection          │  │  │
+│  │  │  • calculate_trust_score()    → Score calculation (0-100)        │  │  │
+│  │  │  • parse_llm_response()       → Structure LLM output             │  │  │
+│  │  │  • generate_user_guidance()   → Safety recommendations           │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────┬─────────────────────────────────────────────┘
+                                 │
+                                 ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          LLM ENGINE                                           │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  llm_engine.py (Ollama Client)                                         │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  OllamaEngine Class:                                              │  │  │
+│  │  │  • check_connection()    → Verify Ollama is running              │  │  │
+│  │  │  • create_prompt()       → Engineer analysis prompt              │  │  │
+│  │  │  • analyze_with_llm()    → Send to model & parse                 │  │  │
+│  │  │  • get_available_models() → List installed models                │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  Configuration:                                                   │  │  │
+│  │  │  • Base URL: http://localhost:11434                              │  │  │
+│  │  │  • Model: llama3.2:3b                                             │  │  │
+│  │  │  • Temperature: 0.3 (consistent results)                          │  │  │
+│  │  │  • Timeout: 60 seconds                                            │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────┬─────────────────────────────────────────────┘
+                                 │
+                                 │ HTTP POST /api/generate
+                                 │ { "model": "llama3.2:3b", "prompt": "..." }
+                                 │
+                                 ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         OLLAMA SERVICE                                        │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  Ollama (localhost:11434)                                              │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  • Model serving                                                  │  │  │
+│  │  │  • Request handling                                               │  │  │
+│  │  │  • Response generation                                            │  │  │
+│  │  │  • Resource management                                            │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────┬─────────────────────────────────────────────┘
+                                 │
+                                 ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          AI MODEL                                             │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │  LLaMA 3.2:3B                                                          │  │
+│  │  ┌──────────────────────────────────────────────────────────────────┐  │  │
+│  │  │  • 3 billion parameters                                           │  │  │
+│  │  │  • Trained on diverse text                                        │  │  │
+│  │  │  • Contextual understanding                                       │  │  │
+│  │  │  • Reasoning capabilities                                         │  │  │
+│  │  │  • ~2GB memory footprint                                          │  │  │
+│  │  └──────────────────────────────────────────────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────────────────────────┘  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            DATA FLOW                                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+1. User Input
+   └─> Frontend captures message text
+
+2. API Request
+   └─> POST /analyze with JSON payload
+
+3. Preprocessing
+   └─> Text cleaning and normalization
+   └─> Rule-based pattern extraction
+
+4. LLM Analysis
+   └─> Prompt engineering
+   └─> Send to Ollama
+   └─> Model inference
+   └─> Response parsing
+
+5. Scoring
+   └─> Calculate trust score
+   └─> Combine rule-based + AI results
+   └─> Generate guidance
+
+6. Response
+   └─> Structure JSON response
+   └─> Return to frontend
+
+7. Visualization
+   └─> Display results
+   └─> Show confidence
+   └─> Present advice
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         ANALYSIS PIPELINE                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Input Text
+    │
+    ├─> Rule-Based Analysis
+    │   ├─> Urgency detection
+    │   ├─> Info request detection
+    │   ├─> Prize claim detection
+    │   ├─> Threat detection
+    │   ├─> Link analysis
+    │   └─> Pattern matching
+    │
+    ├─> AI Analysis (LLM)
+    │   ├─> Semantic understanding
+    │   ├─> Context analysis
+    │   ├─> Intent recognition
+    │   ├─> Reasoning
+    │   └─> Explanation generation
+    │
+    └─> Hybrid Scoring
+        ├─> Combine results
+        ├─> Calculate trust score
+        ├─> Determine confidence
+        ├─> Identify scam type
+        └─> Generate guidance
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      TECHNOLOGY STACK                                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Frontend:
+  • HTML5 (Semantic markup)
+  • CSS3 (Modern styling, gradients, animations)
+  • JavaScript ES6+ (Async/await, Fetch API)
+
+Backend:
+  • Python 3.8+
+  • Flask 3.0.0 (Web framework)
+  • Flask-CORS 4.0.0 (Cross-origin support)
+  • requests 2.31.0 (HTTP client)
+  • pandas 2.1.4 (Data processing)
+
+AI/ML:
+  • Ollama (Model serving)
+  • LLaMA 3.2:3B (Language model)
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                       DEPLOYMENT OPTIONS                                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Local Development:
+  • Frontend: Open index.html in browser
+  • Backend: python app.py
+  • Ollama: ollama serve
+
+Production:
+  • Frontend: Nginx/Apache static hosting
+  • Backend: Gunicorn + Nginx reverse proxy
+  • Ollama: Systemd service
+  • Optional: Docker containers
+
+Cloud:
+  • Frontend: S3 + CloudFront / Netlify / Vercel
+  • Backend: EC2 / DigitalOcean / Heroku
+  • Ollama: GPU instance (AWS p3, GCP GPU)
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      SECURITY CONSIDERATIONS                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✓ Local processing (no data sent to cloud)
+✓ No data persistence (privacy-first)
+✓ Input validation and sanitization
+✓ CORS configured for security
+✓ Error messages don't leak sensitive info
+✓ No authentication required (local use)
+✓ Open source (transparent code)
+
+For Production:
+  • Add rate limiting
+  • Implement authentication
+  • Use HTTPS/TLS
+  • Add request logging
+  • Implement CSRF protection
+  • Add input size limits
+  • Use environment variables for config
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         PERFORMANCE METRICS                                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Response Times:
+  • First request: 10-30 seconds (model loading)
+  • Subsequent: 2-5 seconds
+  • Rule-based only: <100ms
+
+Resource Usage:
+  • RAM: ~2GB (model)
+  • CPU: Moderate during inference
+  • Storage: ~2GB (model)
+  • Network: None (local only)
+
+Scalability:
+  • Concurrent requests: Supported
+  • Horizontal scaling: Possible with load balancer
+  • Vertical scaling: More RAM/CPU improves performance
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            END OF DIAGRAM                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Spam Detection</title>
+    <link rel="stylesheet" href="ml.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 ML Spam Detection</h1>
+            <p class="subtitle">Fast & Accurate Machine Learning Classification</p>
+            <div class="model-badge">ExtraTrees Classifier</div>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="messageInput">Enter message to analyze:</label>
+                <textarea id="messageInput" placeholder="Paste your message here for instant ML-based detection..."></textarea>
+                <button id="analyzeBtn" class="btn-primary">⚡ Analyze with ML</button>
+            </div>
+
+            <div id="resultsSection" class="results-section hidden">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>Analysis Results</h2>
+                        <div class="verdict-badge" id="verdictBadge"></div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Confidence</div>
+                            <div class="metric-value" id="confidence"></div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" id="confidenceFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-label">Risk Level</div>
+                            <div class="metric-value" id="riskLevel"></div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-label">Spam Score</div>
+                            <div class="metric-value" id="spamScore"></div>
+                            <div class="metric-bar">
+                                <div class="metric-fill spam-fill" id="spamFill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3>📊 Detected Features</h3>
+                        <div class="features-grid" id="featuresGrid"></div>
+                    </div>
+
+                    <div class="section">
+                        <h3>⚠️ Indicators</h3>
+                        <ul id="indicatorsList"></ul>
+                    </div>
+
+                    <div class="section">
+                        <h3>💡 Recommendations</h3>
+                        <ul id="recommendationsList"></ul>
+                    </div>
+
+                    <button id="newAnalysisBtn" class="btn-secondary">🔄 Analyze Another Message</button>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>🚀 Why ML Detection?</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⚡</div>
+                        <h4>Lightning Fast</h4>
+                        <p>Results in under 1 second</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎯</div>
+                        <h4>High Accuracy</h4>
+                        <p>Trained on thousands of samples</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🔍</div>
+                        <h4>Feature Analysis</h4>
+                        <p>Extracts 15+ features</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📈</div>
+                        <h4>Spam Score</h4>
+                        <p>Quantitative risk assessment</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>🤖 Powered by ExtraTrees ML Classifier | Fast & Accurate Detection</p>
+        </footer>
+    </div>
+
+    <script src="ml.js"></script>
+</body>
+</html>
